@@ -2,6 +2,7 @@ services:
   - type: web
     name: dellivery-ndr-rescue
     runtime: python
+    plan: free
     rootDir: backend
     buildCommand: pip install -r requirements.txt
     startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
@@ -11,10 +12,15 @@ services:
       - key: ENABLE_EVAL_HOOKS
         value: "true"
       - key: DATABASE_URL
-        sync: false
+        fromDatabase:
+          name: dellivery-rescue-db
+          property: connectionString
       - key: TMS_API_KEY
         sync: false
       - key: GEMINI_API_KEY
         sync: false
       - key: UI_ORIGINS
         sync: false
+databases:
+  - name: dellivery-rescue-db
+    plan: free

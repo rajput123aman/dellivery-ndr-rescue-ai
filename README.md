@@ -95,3 +95,5 @@ Edit backend/brands.json to override tone, allowed actions and languages by bran
 Console definitions: contacted counts cases with an outbound chat message, resolved counts non-open cases, rescued rate is confirmed delivered cases divided by all cases in the displayed cohort, and median resolution is measured from ingestion to the recorded resolution. Scheduled actions count as resolved decisions and become rescues only after a delivered TMS status is refreshed. Cost per rescue uses the configured per-message estimate.
 
 See docs/rollout.md for the wrong-reschedule role-play, scope trade-offs and week-one measures.
+
+The Render blueprint uses free pilot web and PostgreSQL instances. Render free PostgreSQL instances expire after 30 days. Choose a persistent plan before that expiry if the pilot continues.
