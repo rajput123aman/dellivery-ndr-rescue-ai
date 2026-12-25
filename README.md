@@ -97,3 +97,12 @@ Console definitions: contacted counts cases with an outbound chat message, resol
 See docs/rollout.md for the wrong-reschedule role-play, scope trade-offs and week-one measures.
 
 The Render blueprint uses free pilot web and PostgreSQL instances. Render free PostgreSQL instances expire after 30 days. Choose a persistent plan before that expiry if the pilot continues.
+
+After deployment, run the hosted check from the project root:
+
+~~~powershell
+.\backend\.venv\Scripts\python.exe scripts\verify_hosted.py https://YOUR-BACKEND.onrender.com
+.\backend\.venv\Scripts\python.exe scripts\verify_gemini.py
+~~~
+
+The first command creates a fresh sandbox NDR and exercises the hosted evaluator hooks. The second checks Gemini using the locally configured key.
