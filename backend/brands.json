@@ -1,0 +1,8 @@
+{
+  "default": {
+    "tone": "professional and concise",
+    "allowed_actions": ["reattempt", "address", "payment-mode", "rto"],
+    "languages": ["en", "hi", "hinglish", "ta"]
+  },
+  "brands": {}
+}

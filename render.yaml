@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: dellivery-ndr-rescue
+    runtime: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.7
+      - key: ENABLE_EVAL_HOOKS
+        value: "true"
+      - key: DATABASE_URL
+        sync: false
+      - key: TMS_API_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: UI_ORIGINS
+        sync: false
